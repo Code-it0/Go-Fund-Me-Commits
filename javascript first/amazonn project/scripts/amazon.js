@@ -17,7 +17,7 @@ function generateProductHTML(products) {
 
           <div class="product-rating-container">
             <img class="product-rating-stars"
-              src="images/ratings/rating-${(product.rating.stars)*10}.png">
+              src="images/ratings/rating-${(product.rating.stars) * 10}.png">
             <div class="product-rating-count link-primary">
                 ${product.rating.count}
             </div>
@@ -49,11 +49,17 @@ function generateProductHTML(products) {
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary">
+          <button class="add-to-cart-button button-primary js-add-to-cart">
             Add to Cart
           </button>
         </div>`;
         console.log(productshtml);
     });
     document.querySelector(".products-grid").innerHTML = productshtml;
+    //adding event listeners to add to cart buttonss
 }
+document.querySelectorAll('.js-add-to-cart').forEach(button => {
+    button.addEventListener('click', () => {
+        alert('Added to cart');
+    });
+});
