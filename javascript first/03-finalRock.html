@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="03-finalRock.css">
+  <title>RockPaperScissor</title>
+</head>
+
+<body>
+  <header>
+    <h1>Rock Paper Scissor Game!</h1>
+    <h4>Choose Your Move!</h4>
+    <section class="moves-section"> 
+
+        <label for="rock"> <img class ='moveImage' src="1x\Asset 1.png" alt=""> </label>
+        
+        <label for="paper"> <img class ='moveImage' src="1x\Asset 3.png" alt=""> </label>
+        
+        <label for="scissor"> <img class ='moveImage' src="1x\Asset 2.png" alt=""> </label>
+      <br>
+      <button id = 'rock' class='button' onclick="playgame('rock');">rock</button>
+      <button id = 'paper' class='button' onclick="playgame('paper');">paper</button>
+      <button id = 'scissor' class='button' onclick="playgame('scissor');">scissor</button>
+    </section>
+    
+    <section>
+      <h2 id="displayresult">Make your move!</h2>
+      <h3 id = "resultDetails"> </h3>
+
+    </section>
+  </header>
+  <main>
+
+  </main>
+  <footer>
+    <section>
+      <h3>Player Score : <span id="player-score">0</span></h3>
+      <h3>Computer Score : <span id="computer-score">0</span></h3>
+      <h3>Ties : <span id="tie-score">0</span></h3>
+      <button onclick="playgame('Reset');">Reset Score</button>
+    </section>
+    <span class="playbtn">
+      <button onclick="autoplay()">Autoplay</button>
+    </span>
+  </footer>
+
+</body>
+<script src="03-finalRock.js">
+</script>
+
+</html>

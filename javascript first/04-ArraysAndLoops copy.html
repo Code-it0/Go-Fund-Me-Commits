@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="04-ArraysAndLoopscss.css">
+    <title>ArraysAndLoops</title>
+</head>
+<body>
+    <header>
+        <h1>Arrays and Loops in JavaScript</h1>
+        <br>
+        <h2>To - Do List in HTML</h2>
+    </header>
+    <main>
+        <section class="todoGrid">
+            <input class="taskName" type="text" placeholder="Enter your task here"
+                onkeydown="event.key==='Enter' ? addTask() : '' " >
+            <input class="taskDate" type="date" 
+                onkeydown="event.key==='Enter' ? addTask() : '' " >
+            <button  class = 'addTaskbtn' onclick="addTask()">Add</button>
+        </section>
+        <section class="toDoListSection">
+            <h3>Your To - Do List:</h3>
+            <ul style="margin: 0px;" class="taskList">
+            </ul>
+            
+        </section>
+    </main>
+    <footer>
+        <div>
+            <h4 class="completedTasks">Completed tasks : </h4>
+            <button class = 'resetCompletionBtn' onclick="completeTask(true)">reset counter?</button>
+        </div>
+
+    </footer>
+    <script src="04-ArraysAndLoops.js"></script>
+</body>
+</html>

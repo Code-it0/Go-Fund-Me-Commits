@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <header>
+    <h1>Rock Paper Scissor Game!</h1>
+    <section>
+      <button onclick="playgame('rock');">rock</button>
+
+      <button onclick="playgame('paper');">paper</button>
+
+      <button onclick="playgame('scissor');">scissor</button>
+    </section>
+    
+    <section>
+      <h2 id="displayresult">Make your move!</h2>
+      <h3 id = "resultDetails"> </h3>
+
+    </section>
+  </header>
+  <main>
+
+  </main>
+  <footer>
+    <section>
+      <h3>Player Score : <span id="player-score">0</span></h3>
+      <h3>Computer Score : <span id="computer-score">0</span></h3>
+      <h3>Ties : <span id="tie-score">0</span></h3>
+      <button onclick="playgame('Reset');">Reset Score</button>
+    </section>
+  </footer>
+
+</body>
+<script src="02-objects.js">
+</script>
+
+</html>

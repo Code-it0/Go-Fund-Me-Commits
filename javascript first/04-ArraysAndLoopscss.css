@@ -1,0 +1,59 @@
+
+.todoGrid{
+    display: grid;
+    grid-template-columns : 200px 150px 100px;
+    column-gap: 30px;
+    row-gap: 10px;
+    align-items: center;
+}
+
+.taskList li {
+    display: grid;
+    grid-template-columns : 200px 150px 100px 100px;
+    column-gap: 30px;
+    row-gap: 10px;
+    align-items: center;
+    margin: 0px;
+}
+
+.taskName,.taskDate,.addTaskbtn{
+    padding: 10px;
+}
+.addTaskbtn{
+    width: 80px;
+    cursor: pointer;
+    background-color: rgb(32, 196, 32);
+    border :none;
+    color: white;
+}
+.addTaskbtn:hover{
+    background-color: rgb(12, 156, 12);
+}
+.deletebtn{
+    cursor: pointer;
+    background-color: rgb(196, 32, 32);
+    border :none;
+    color: white;
+    padding-bottom: 10px;
+    padding-top: 10px;
+}
+.deletebtn:hover{
+    background-color: rgb(156, 12, 12);
+}
+.completebtn{
+    cursor: pointer;
+    background-color: rgb(58, 58, 194);
+    border :none;
+    color: white;
+    padding-bottom: 10px;
+    padding-top: 10px;
+}
+.resetCompletionBtn{
+    width: 120px;
+    cursor: pointer;
+    background-color: rgb(194, 194, 58);
+    border :none;
+    color: white;
+    padding-bottom: 10px;
+    padding-top: 10px;
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <div>
+        <ul class="menu">
+            <li class="has-dropdown">
+                    <A href="#" class="drop-def" >
+                    Happening Worldwide
+                    </a>
+                <ul class="dropdown">
+                    <li><a href="#">Trending</a></li>
+                    <li><a href="#">Biggest fundraisings</a></li>
+                    <li><a href="#">Recent raises</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+    <style>
+        main{
+            overflow: hidden;
+        }
+        .menu li{
+            position: relative;
+        }
+        .drop-def{
+            display: block;
+            padding: 15px 20px;
+        }
+        .dropdown{
+            display: none;
+            position: absolute;
+            background-color: blue;
+            list-style: none;
+            z-index: 999;
+        }
+        .has-dropdown:hover .dropdown{
+            display: block;
+        }
+    </style>
+</body>
+</html>

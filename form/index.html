@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Tourism Form</title>
+</head>
+
+<body>
+
+    <header>
+        <section>
+            <div>
+                <h1>Travel and Tourism</h1>
+                <h4>Kerala Tour - 2026</h4>
+            </div>
+            </section>
+    </header>
+
+    <main>
+        <section>
+            <p>Enter your details to continue</p>
+
+            <div>
+                <form action="Payment.html" method="post">
+
+                    <label for="name">Name:</label><br>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required><br><br>
+
+                    <label for="age">Age:</label><br>
+                    <input type="number" id="age" name="age" placeholder="Enter your age" required><br><br>
+                    <fieldset>
+                        <legend>Members</legend>
+                        <label for="members">Adults:</label><br>
+                        <input type="number" id="members" min="1" max="19" name="members" value="1" placeholder="Enter number of members" required><br><br>
+                        
+                        <label for="children">Childrens:</label><br>
+                        <input type="number" id="children" min="0" max="19" name="children" value="0" placeholder="Enter number of children" required><br><br>
+                    </fieldset> <br>
+
+                    <label for="phone">Phone Number:</label><br>
+                    <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="Enter your phone number" required><br><br>
+
+                    <label for="email">Email:</label><br>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required><br><br>
+                    
+                    <label for="depDate">Date of Departure:</label><br>
+                    <input type="date" id="depDate" name="depDate" min="2026-01-01"><br><br>
+
+
+                    <fieldset>
+                        <legend>Select your plan:</legend>
+
+                        <input type="radio" id="visit" name="plan" value="visit" required>
+                        <label for="visit">Visit (10k)</label><br>
+
+                        <input type="radio" id="fun" name="plan" value="fun">
+                        <label for="fun">Fun (20k)</label><br>
+
+                        <input type="radio" id="memories" name="plan" value="memories">
+                        <label for="memories">Memories (30k)</label>
+                    </fieldset><br>
+
+                    <fieldset>
+                        <legend>Select your add-ons:</legend>
+
+                        <input type="checkbox" id="food" name="addons" value="food">
+                        <label for="food">Food</label><br>
+
+                        <input type="checkbox" id="rides" name="addons" value="rides">
+                        <label for="rides">Extra Rides</label><br>
+
+                        <input type="checkbox" id="vehicle" name="addons" value="vehicle">
+                        <label for="vehicle">Rented Vehicle</label>
+                    </fieldset><br>
+
+                    <label for="requests">Feedback / Special Requests:</label><br>
+                    <textarea id="requests" name="requests" placeholder="Enter your feedback"
+                        required></textarea><br><br>
+
+                    <button type="submit">Submit Details</button>
+
+                </form>
+
+            </div>
+        </section>
+    </main>
+    <footer>
+        <section>
+            <span class="company">
+                <a href="">terms</a><br>
+                <a href="">conditions</a><br>
+                <a href="">Support</a><br>
+                <a href="">Help</a><br>
+            </span>
+            <span class="customer">
+                <p><a href="">Home</a><br></p>
+                <a href="">Tours</a><br>
+                <a href="">Price</a><br>
+                <a href="">trade</a><br>
+            </span>
+        </section>
+        <p>Travel and Touris has an offical @ trademark</p>
+    </footer>
+</body>
+
+</html>

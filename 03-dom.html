@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM</title>
+  <style>
+    .body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    .subscribe-button{
+      background-color:black;
+      color: white;
+      padding: 10px;
+      border: none;
+      font-family: sans-serif;
+      font-weight: bold;
+      margin-left: 10%;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+    .subscribed-button{
+      cursor: pointer;
+      background-color: rgb(173, 173, 173);
+      color: black;
+      border: none;
+      opacity: 0.8;
+    }
+    #amount{
+      padding: 10px;
+      margin-top: 10px; 
+      border: 1px solid gray;
+      border-radius: 5px;
+    }
+    #calculate{
+      padding: 10px;
+      color: white;
+      background-color: green;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+
+<body class="body">
+  <header>
+    <h1 id ='titl'>Document Object Model (DOM) </h1></BR>
+  </header>
+  <main>
+    <section>
+    <button class="subscribe-button" onclick="updateButton();">subscibe</button>  
+    </section>
+    <section>
+      <h3>Amazon Shipping Calculator</h3>
+      <p>Orders under $40  =  + $10</p>
+      <p>Orders over $40  =  FREE DELILVERY</p>
+      <input type="number" id="amount" placeholder="Enter Your Amount" onkeydown="event.key==='Enter'? 
+        calculateShipping() : '';">
+      <button id="calculate" onclick="calculateShipping();">Calculate Shipping</button>
+      <h3 id="totalAmount"></h3>
+    </section>
+  </main>
+  <footer>
+
+  </footer>
+
+  <script>
+    /*document.title = 'good job';
+    let v = document.querySelector('body');
+    console.log(v);
+    document.querySelector('button').innerHTML = 'ChanegedInJs';
+    document.querySelector('.secondButton').innerHTML = 'SecondButtonChangedInJs';*/
+    var button = document.querySelector('button').innerHTML;
+    if (localStorage.getItem('button')){
+      button = JSON.parse(localStorage.getItem('button'));
+      document.querySelector('button').innerHTML = button;
+      if (button === 'Subscribed') {
+        document.querySelector('.subscribe-button').classList.add('subscribed-button');
+      }
+    }
+    function updateButton(){
+      if (button === 'subscibe'){
+        button = 'Subscribed';
+        document.querySelector('.subscribe-button').classList.add('subscribed-button');
+      } else {
+        button = 'subscibe';
+        document.querySelector('.subscribe-button').classList.remove('subscribed-button');
+      }
+      document.querySelector('button').innerHTML = button;
+      localStorage.setItem('button',JSON.stringify(button));
+    }
+    function calculateShipping(){
+      const amount = Number(document.querySelector('#amount').value);
+      let shipping = 0;
+      if (amount < 40){
+        shipping = 10;
+      } else {
+        shipping = 0;
+      }
+      const total = amount+shipping;
+      document.querySelector('#totalAmount').innerHTML = 'Total Amount including shipping is $' + total;
+    }
+
+
+  </script>
+</body>
+
+</html>

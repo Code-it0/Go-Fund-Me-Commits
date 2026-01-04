@@ -1,0 +1,8 @@
+body{
+    display: block;
+    background-color:rgb(139, 155, 155);
+}
+main p{
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    font-size:large;
+}

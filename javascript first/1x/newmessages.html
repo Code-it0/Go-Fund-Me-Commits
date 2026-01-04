@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title class="title">Gmail</title>
+</head>
+<body>
+
+    <h1>Messages Alert in Title</h1>
+    <button class="view" onclick="viewed();" style="padding: 10px;">View messages</button>
+    <script>
+        const obj = {
+            Notification: function () {
+                document.title = '(3) New Messages';
+            },
+            Title: function () {
+                document.title = 'Gmail';
+            }
+        };
+        let isNotification = false;
+        const intervalId = setInterval(() => {
+            if (isNotification) {
+                obj.Title();
+                isNotification = false;
+            } else {
+                obj.Notification();
+                isNotification = true;
+            }
+        }, 3000);
+        function viewed() {
+            clearInterval(intervalId);
+            clearInterval(viewId);
+            viewbtn.style.transform = 'scale(1)';
+            viewbtn.style.transition = 'transform 0.5s';
+            obj.Title();
+            console.log('viewed');
+        }
+        viewbtn = document.querySelector('.view');
+        let isBig= false;
+        let viewId = setInterval(() => {
+            if(isBig){
+                viewbtn.style.transform = 'scale(1)';
+                viewbtn.style.transition = 'transform 0.5s';
+                isBig = false;
+            }
+            else{
+                viewbtn.style.transform = 'scale(1.2)';
+                viewbtn.style.transition = 'transform 0.5s';
+                isBig = true;
+            }
+        },2000);
+        const arrow = ()=>{
+            console.log('arrow');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+/* ---------- RESET & BASE ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
+
+/* ---------- HEADER / NAVBAR ---------- */
+header {
+  width: 100%;
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#logo {
+  width: 120px;
+}
+
+/* Nav layout */
+
+/* nav{
+  display: block;
+  width:max-content;
+  background-color: #f0eeee;
+} */
+
+nav section {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* Nav lists */
+nav ul {
+  display: flex;
+  gap: 18px;
+  list-style: none;
+}
+
+nav li {
+  font-size: 14px;
+  cursor: pointer;
+  color: #1a1a1a;
+}
+
+nav li:hover {
+  text-decoration: underline;
+}
+
+/* ---------- BUTTON ---------- */
+#start {
+  background-color: #00b964;
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#start:hover {
+  background-color: #009e55;
+}
+
+/* ---------- HERO SECTION ---------- */
+main > div {
+  width: 100%;
+  height: 75vh;
+  background: linear-gradient(
+    to right,
+    #2db7d6,
+    #b7e6f2,
+    #a5dff0
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+main > div section {
+  text-align: center;
+  max-width: 600px;
+}
+
+main h3 {
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #2e7d7d;
+  margin-bottom: 12px;
+}
+
+main h2 {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Hero button spacing */
+main section #start {
+  margin-top: 28px;
+  padding: 14px 28px;
+  font-size: 16px;
+}
+
+/* ---------- DISCOVER SECTION ---------- */
+main > section {
+  padding: 60px 40px;
+}
+
+main > section p {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+/* Dropdown container */
+main > section ul {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Category button */
+main > section ul > a li {
+  padding: 10px 18px;
+  border: 1px solid #dcdcdc;
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ---------- DROPDOWN ---------- */
+.dropdown {
+  display: none;
+  position: absolute;
+  margin-top: 8px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  list-style: none;
+  z-index: 1;
+}
+
+main section div{
+  overflow: hidden;
+}
+
+/* Show dropdown on hover */
+.has-dropdown :hover .dropdown{
+  display:block;
+}
+
+.dropdown-button {
+  padding: 12px 16px;
+  position: relative;
+}
+
+.dropdown li:hover {
+  background-color: #f4f4f4;
+}
+
+
+/* ---------- LINKS ---------- */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  nav section {
+    gap: 14px;
+  }
+
+  main h2 {
+    font-size: 36px;
+  }
+
+  main > div {
+    height: 60vh;
+  }
+}
