@@ -3,9 +3,9 @@ console.log("Amazon project script loaded");
 generateProductHTML(products);
 // creating a function that uses the product data to generate HTML
 function generateProductHTML(products) {
-    let productshtml = ``;
-    products.forEach(product => {
-        productshtml += `<div class="product-container">
+  let productshtml = ``;
+  products.forEach(product => {
+    productshtml += `<div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
               src="${product.image}">
@@ -49,17 +49,31 @@ function generateProductHTML(products) {
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary js-add-to-cart">
+          <button class="add-to-cart-button button-primary js-add-to-cart"
+          data-product-id="${product.id}">
             Add to Cart
           </button>
         </div>`;
-        console.log(productshtml);
-    });
-    document.querySelector(".products-grid").innerHTML = productshtml;
-    //adding event listeners to add to cart buttonss
+  });
+  document.querySelector(".products-grid").innerHTML = productshtml;
+  //adding event listeners to add to cart buttonss
 }
 document.querySelectorAll('.js-add-to-cart').forEach(button => {
-    button.addEventListener('click', () => {
-        alert('Added to cart');
+  button.addEventListener('click', () => {
+    const productid = button.dataset.productId;
+    let productFound = false;
+    cart.forEach(item => {
+      if (item.productid === productid) {
+        item.quantity += 1;
+        productFound = true;
+      }
     });
+    if(!productFound) {
+      cart.push({
+        productid,
+        quantity: 1
+      });
+    }
+    console.log(cart);
+  });
 });
