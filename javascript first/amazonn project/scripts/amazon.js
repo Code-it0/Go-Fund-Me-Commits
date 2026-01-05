@@ -2,6 +2,10 @@ console.log("Amazon project script loaded");
 // This can also be used: import { products } from "./products.js";
 generateProductHTML(products);
 // creating a function that uses the product data to generate HTML
+import { cart } from "../data/cart.js";
+import { products } from "../data/products.js";
+
+
 function generateProductHTML(products) {
   let productshtml = ``;
   products.forEach(product => {
@@ -28,7 +32,7 @@ function generateProductHTML(products) {
           </div>
 
           <div class="product-quantity-container">
-            <select>
+            <select class = "js-quantity-selector-${product.id}">
               <option selected value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -62,17 +66,19 @@ function generateProductHTML(products) {
 document.querySelectorAll('.js-add-to-cart').forEach(button => {
   button.addEventListener('click', () => {
     const productid = button.dataset.productId;
+    //adding prdocucts to cart according to the quantity selected
+    const selectedQuantity = document.querySelector(`.js-quantity-selector-${productid}`).value;
     let productFound = false;
     cart.forEach(item => {
       if (item.productid === productid) {
-        item.quantity += 1;
+        item.quantity += Number(selectedQuantity);
         productFound = true;
       }
     });
     if (!productFound) {
       cart.push({
         productid,
-        quantity: 1
+        quantity: Number(selectedQuantity)
       });
     }
     console.log(cart);
