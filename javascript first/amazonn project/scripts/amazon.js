@@ -57,6 +57,7 @@ function generateProductHTML(products) {
   });
   document.querySelector(".products-grid").innerHTML = productshtml;
   //adding event listeners to add to cart buttonss
+  // storing cart data on clickin to cart variable
 }
 document.querySelectorAll('.js-add-to-cart').forEach(button => {
   button.addEventListener('click', () => {
@@ -68,12 +69,20 @@ document.querySelectorAll('.js-add-to-cart').forEach(button => {
         productFound = true;
       }
     });
-    if(!productFound) {
+    if (!productFound) {
       cart.push({
         productid,
         quantity: 1
       });
     }
     console.log(cart);
+    //updating cart quantity display image
+    let cartQuantity = 0;
+    cart.forEach(item => {
+      cartQuantity += item.quantity;
+
+    });
+    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
   });
 });
+
