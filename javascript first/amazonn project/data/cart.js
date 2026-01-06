@@ -1,5 +1,14 @@
-export const cart = [];
-console.log('Cart module loaded');
+export const cart = [{
+      productid :"e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+      quantity : 2
+    },{
+      productid : "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+      quantity: 1
+    }];
+    const cartQuantityElement = document.querySelector('.js-cart-quantity');
+    if (cartQuantityElement) {
+      cartQuantityElement.innerHTML = 3;
+    }
 
 export function addToCart(productid, selectedQuantity) {
   let productFound = false;
