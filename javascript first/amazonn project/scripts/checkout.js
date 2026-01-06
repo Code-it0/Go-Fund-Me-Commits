@@ -1,5 +1,6 @@
-import { cart, addToCart } from "../data/cart.js";
+import { cart, addToCart , removeFromCart } from "../data/cart.js";
 import { products } from "../data/products.js";
+import { formatCurrency }  from "./utils/money.js";
 let cartSummaryHtml = ``;
 cart.forEach(cartItem => {
     let matchingProduct;
@@ -10,7 +11,7 @@ cart.forEach(cartItem => {
         }
     });
     cartSummaryHtml += `
-<div class="cart-item-container">
+<div class="cart-item-container ">
   <div class="delivery-date">
     Delivery date: Tuesday, June 21
   </div>
@@ -21,7 +22,7 @@ cart.forEach(cartItem => {
         ${matchingProduct.name}
       </div>
       <div class="product-price">
-        $${(matchingProduct.priceCents / 100).toFixed(2)}
+        $${formatCurrency(matchingProduct.priceCents)}
       </div>
       <div class="product-quantity">
         <span>
@@ -30,7 +31,7 @@ cart.forEach(cartItem => {
         <span class="update-quantity-link link-primary">
           Update
         </span>
-        <span class="delete-quantity-link link-primary">
+        <span class="delete-quantity-link link-primary js-delete-link" data-product-id = "${productId}">
           Delete
         </span>
       </div>
@@ -78,3 +79,10 @@ cart.forEach(cartItem => {
 `;
 });
 document.querySelector('.js-order-summary').innerHTML = cartSummaryHtml;
+document.querySelectorAll('.js-delete-link').forEach(link => {
+    link.addEventListener('click', () => {
+      const deleteId = link.getAttribute('data-product-id');// OR link.dataset.productId
+      removeFromCart(deleteId);
+    });
+});
+      
