@@ -1,7 +1,11 @@
-import { cart, addToCart , removeFromCart } from "../data/cart.js";
+import { getcart, addToCart , removeFromCart } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency }  from "./utils/money.js";
+import { updateCartCounter } from "./utils/cartCounters.js";
+
+
 let cartSummaryHtml = ``;
+let cart=getcart();
 cart.forEach(cartItem => {
     let matchingProduct;
     let productId = cartItem.productid;
@@ -78,12 +82,19 @@ cart.forEach(cartItem => {
 </div>
 `;
 });
-document.querySelector('.js-order-summary').innerHTML = cartSummaryHtml;
+document.querySelector('.js-order-summary').innerHTML =cartSummaryHtml;
+//calling the function once to intialize the true value when page is loaded
+updateCartCounter('.js-checkout-header-quantity');
+
+const cartItem = document.querySelector('.js-order-summary');
+if(!cartItem)
+cartItem.innerHTML = cartSummaryHtml;
 document.querySelectorAll('.js-delete-link').forEach(link => {
     link.addEventListener('click', () => {
-      const deleteId = link.getAttribute('data-product-id');// OR link.dataset.productId
+      const deleteId = link.dataset.productId;// OR getAttribute('productId)
       removeFromCart(deleteId);
       document.querySelector(`.js-cart-item-container-${deleteId}`).remove();
+      updateCartCounter('.js-checkout-header-quantity');
     });
 });
       

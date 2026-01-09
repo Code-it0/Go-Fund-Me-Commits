@@ -2,9 +2,10 @@ console.log("Amazon project script loaded");
 // This can also be used: import { products } from "./products.js";
 generateProductHTML(products);
 // creating a function that uses the product data to generate HTML
-import { cart , addToCart } from "../data/cart.js";
+import { getcart,addToCart } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency }  from "./utils/money.js";
+import { updateCartCounter } from "./utils/cartCounters.js";
 
 
 function generateProductHTML(products) {
@@ -60,20 +61,12 @@ function generateProductHTML(products) {
           </button>
         </div>`;
   });
-  document.querySelector(".products-grid").innerHTML = productshtml;
+document.querySelector(".products-grid").innerHTML = productshtml;
   //adding event listeners to add to cart buttonss
   // storing cart data on clickin to cart variable
 }
 
-function updateCart() {
-  //updating cart quantity display image
-  let cartQuantity = 0;
-  cart.forEach(item => {
-    cartQuantity += item.quantity;
-  
-  });
-  document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
-}
+updateCartCounter('.js-cart-quantity');
 
 document.querySelectorAll('.js-add-to-cart').forEach(button => {
   button.addEventListener('click', () => {
@@ -82,7 +75,7 @@ document.querySelectorAll('.js-add-to-cart').forEach(button => {
     const selectedQuantity = document.querySelector(`.js-quantity-selector-${productid}`).value;
 
     addToCart(productid, selectedQuantity);
-    updateCart();
+    updateCartCounter('.js-cart-quantity');
 
   });
 });
