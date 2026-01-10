@@ -8,7 +8,7 @@ export const updateCartCounter =  (Class) => {
     cartQuantity += item.quantity;
   
   });
-  document.querySelector(Class).innerHTML = cartQuantity;
+  document.querySelector(Class).innerHTML =  cartQuantity || '';
   console.log('updated couter to: ' , cartQuantity);
   //calling the function once to intialize the true value when page is loaded
 };

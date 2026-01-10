@@ -17,6 +17,15 @@ function saveToStorage(){
   console.log(cart);
 }
 
+export function updateCart(productid, selectedQuantity) {
+  cart.forEach(cartItem => {
+    if (cartItem.productid === productid) {
+      cartItem.quantity = Number(selectedQuantity);
+      saveToStorage();
+      console.log('existing product');
+    }
+  });
+}
 export function addToCart(productid, selectedQuantity) {
   let productFound = false;
   cart.forEach(cartItem => {
