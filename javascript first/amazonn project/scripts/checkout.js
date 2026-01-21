@@ -1,7 +1,10 @@
-import { getcart, addToCart,updateCart ,removeFromCart } from "../data/cart.js";
+import { getcart, addToCart, updateCart, removeFromCart, updateDeliveryDate } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 import { updateCartCounter } from "./utils/cartCounters.js";
+import { deliveryOptions } from "./deliveryOptions.js";
+import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js'
+
 
 
 let cartSummaryHtml = ``;
@@ -14,10 +17,18 @@ cart.forEach(cartItem => {
       matchingProduct = product;
     }
   });
+  const deliveryOptionsId = cartItem.deliveryOptionsId;
+  // getting  the object where the corrosponding Id exists
+  const deliveryOption = deliveryOptions.find(
+    option => option.Id === Number(deliveryOptionsId)
+  );
+
+  const deliveryDays = deliveryOption ? deliveryOption.deliveryDays : null;
+  const deliveryDate = getDate(deliveryDays);
   cartSummaryHtml += `
 <div class="cart-item-container js-cart-item-container-${productId}">
-  <div class="delivery-date">
-    Delivery date: Tuesday, June 21
+  <div class="delivery-date js-delivery-date-${productId}">
+    Delivery date: ${deliveryDate}
   </div>
   <div class="cart-item-details-grid">
     <img class="product-image" src="${matchingProduct.image}">
@@ -48,39 +59,7 @@ cart.forEach(cartItem => {
       <div class="delivery-options-title">
         Choose a delivery option:
       </div>
-      <div class="delivery-option">
-        <input type="radio" checked class="delivery-option-input" name="delivery-option-${productId}">
-        <div>
-          <div class="delivery-option-date">
-            Tuesday, June 21
-          </div>
-          <div class="delivery-option-price">
-            FREE Shipping
-          </div>
-        </div>
-      </div>
-      <div class="delivery-option">
-        <input type="radio" class="delivery-option-input" name="delivery-option-${productId}">
-        <div>
-          <div class="delivery-option-date">
-            Wednesday, June 15
-          </div>
-          <div class="delivery-option-price">
-            $4.99 - Shipping
-          </div>
-        </div>
-      </div>
-      <div class="delivery-option">
-        <input type="radio" class="delivery-option-input" name="delivery-option-${productId}">
-        <div>
-          <div class="delivery-option-date">
-            Monday, June 13
-          </div>
-          <div class="delivery-option-price">
-            $9.99 - Shipping
-          </div>
-        </div>
-      </div>
+      ${deliveryOptionsHtml(matchingProduct, cartItem)}
     </div>
   </div>
 </div>
@@ -129,3 +108,58 @@ document.querySelectorAll('.js-update-quantity-link').forEach(link => {
     });
   });
 });
+
+function getDate(deliveryDays) {
+  const today = dayjs();
+  const deliveryDate = today.add(deliveryDays, 'days');
+  //According to the documuentation this is the character combinations used to represent year (dddd) , month (MMMM) , day(D)
+  const dateString = deliveryDate.format('dddd, MMMM D');
+  console.log(dateString);
+  return dateString;
+}
+//function for generating delivey options html
+function deliveryOptionsHtml(matchingProduct, cartItem) {
+  let deliveryHtml = '';
+  deliveryOptions.forEach(deliveryOption => {
+    const dateString = getDate(deliveryOption.deliveryDays);
+    const price = deliveryOption.priceCents === 0 ? 'Free' :
+      deliveryOption.priceCents === 499 ? '$4.99' :
+        deliveryOption.priceCents === 999 ? '$9.99' : '';
+    const isChecked = deliveryOption.Id === cartItem.deliveryOptionsId;
+    deliveryHtml += `
+      <div class="delivery-option">
+        <input type="radio" ${isChecked ? "checked" : ""} class="delivery-option-input js-delivery-option-input" name="delivery-option-${matchingProduct.id}" data-product-id="${cartItem.productid}" data-delivery-id="${deliveryOption.Id}">
+        <div>
+          <div class="delivery-option-date">
+            ${dateString}
+          </div>
+          <div class="delivery-option-price">
+            ${price} Shipping
+          </div>
+        </div>
+      </div>
+`
+  });
+  return deliveryHtml;
+}
+
+
+document.querySelectorAll(".js-delivery-option-input").forEach(option => {
+  option.addEventListener('click', () => {
+
+    const productId = option.getAttribute('data-product-id');
+    const deliveryId = Number(option.dataset.deliveryId);
+    //dataset and get attribute() returns all values in string data type
+    updateDeliveryDate(productId, deliveryId);
+    // getting  the object where the corrosponding Id exists
+    let deliveryOption;
+    deliveryOptions.forEach(option => {
+      if (deliveryId === option.Id) deliveryOption = option;
+    });
+    const DeliveryDays = deliveryOption ? Number(deliveryOption.deliveryDays) : null;
+    const deliveryDate = getDate(DeliveryDays);
+    const dateHtml = document.querySelector(`.js-delivery-date-${productId}`);
+    dateHtml.innerHTML= `Delivery date: ${deliveryDate}`;
+  });
+});
+
