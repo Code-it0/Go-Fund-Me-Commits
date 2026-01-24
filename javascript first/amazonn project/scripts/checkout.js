@@ -114,7 +114,6 @@ export function renderOrderSummary() {
     const deliveryDate = today.add(deliveryDays, 'days');
     //According to the documuentation this is the character combinations used to represent year (dddd) , month (MMMM) , day(D)
     const dateString = deliveryDate.format('dddd, MMMM D');
-    console.log(dateString);
     return dateString;
   }
   //function for generating delivey options html
