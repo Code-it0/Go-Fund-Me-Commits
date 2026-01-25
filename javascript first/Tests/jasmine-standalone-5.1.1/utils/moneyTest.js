@@ -1,6 +1,4 @@
-function formatCurrency(priceCents){
-    return Number((Math.round((priceCents)) / 100).toFixed(2));
-}
+import { formatCurrency } from "../../../amazonn project/scripts/utils/money.js";
 describe('test suite: formatCurrency',()=>{
     it('converts cents into dollars',()=>{
         expect(formatCurrency(2095)).toEqual(20.95);

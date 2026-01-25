@@ -1,21 +1,24 @@
-export function getcart (){
+export function getcart() {
   return JSON.parse(localStorage.getItem('cart')) ||
-[{
-      productid :"e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-      quantity : 2,
-      deliveryOptionsId : 1
-    },{
-      productid : "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+    [{
+      productid: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+      quantity: 2,
+      deliveryOptionsId: 1
+    }, {
+      productid: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
       quantity: 1,
-      deliveryOptionsId : 2
+      deliveryOptionsId: 2
     }];
-  }
+}
 
-  let cart = getcart();
-  console.log('loaded cart:' ,cart);
+export let cart = getcart();
+export function loadFromStorage(){
+  cart = getcart();
+}
+console.log('loaded cart:', cart);
 
-function saveToStorage(){
-  localStorage.setItem('cart',JSON.stringify(cart));
+function saveToStorage() {
+  localStorage.setItem('cart', JSON.stringify(cart));
   console.log(cart);
 }
 
@@ -52,14 +55,14 @@ export function addToCart(productid, selectedQuantity) {
     cart.push({
       productid,
       quantity: Number(selectedQuantity),
-      deliveryOptionsId:3
+      deliveryOptionsId: 3
     });
     saveToStorage();
     console.log('newproduct');
   }
 }
 
-export function removeFromCart(productId) { 
+export function removeFromCart(productId) {
   const index = cart.findIndex(item => item.productid === productId);
   if (index !== -1) {
     cart.splice(index, 1);
