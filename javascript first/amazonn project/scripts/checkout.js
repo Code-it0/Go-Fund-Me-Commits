@@ -28,7 +28,7 @@ export function renderOrderSummary() {
     const deliveryDays = deliveryOption ? deliveryOption.deliveryDays : null;
     const deliveryDate = getDate(deliveryDays);
     cartSummaryHtml += `
-<div class="cart-item-container js-cart-item-container-${productId}">
+<div class="cart-item-container js-cart-item-container js-cart-item-container-${productId}">
   <div class="delivery-date js-delivery-date-${productId}">
     Delivery date: ${deliveryDate}
   </div>
@@ -52,7 +52,7 @@ export function renderOrderSummary() {
           <input type="number" class="js-update-quantity-input-${productId}" min="1" value="${cartItem.quantity}" style="width: 30px; display: none;"> 
           <span class="js-save-quantity-button-${productId}" style="margin-left: 10px; display: none;">save</span>
         </span>
-        <span class="delete-quantity-link link-primary js-delete-link" data-product-id = "${productId}">
+        <span class="delete-quantity-link link-primary js-delete-link  js-delete-link-${productId}" data-product-id = "${productId}">
           Delete
         </span>
       </div>
@@ -169,4 +169,3 @@ export function renderOrderSummary() {
     });
   });
 }
-renderOrderSummary();
