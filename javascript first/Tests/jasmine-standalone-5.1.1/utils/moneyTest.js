@@ -12,6 +12,9 @@ describe('test suite: formatCurrency',()=>{
     it('rounds up the nearest cent',()=>{
         expect(formatCurrency(2000.5)).toEqual(20.01);
     });
+    it('works with negative values',()=>{
+        expect(formatCurrency(-500)).toEqual(-5);
+    });
 });
 
 
