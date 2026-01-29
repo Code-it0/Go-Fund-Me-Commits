@@ -1,4 +1,5 @@
 import { renderOrderSummary } from "../../../amazonn project/scripts/checkout.js";
+import { renderPaymentSummary } from "../../../amazonn project/scripts/checkout/PaymentSummary.js";
 import { loadFromStorage } from "../../../amazonn project/data/cart.js";
 
 
@@ -22,7 +23,7 @@ describe('test suite: renderOrderSummary', () => {
         });
         loadFromStorage();
         renderOrderSummary();
-    
+
     });
     afterEach(() => {
         document.querySelector('.js-test-container').innerHTML = '';
@@ -39,5 +40,4 @@ describe('test suite: renderOrderSummary', () => {
                 .length).toEqual(1);
     });
 });
-
 

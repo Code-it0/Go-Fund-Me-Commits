@@ -10,6 +10,7 @@ import { renderPaymentSummary } from "./checkout/PaymentSummary.js";
 
 export function renderOrderSummary() {
   let cartSummaryHtml = ``;
+  console.log('rendrkorder');
   let cart = getcart();
   cart.forEach(cartItem => {
     let matchingProduct;
@@ -132,7 +133,7 @@ export function renderOrderSummary() {
       const isChecked = deliveryOption.Id === cartItem.deliveryOptionsId;
       deliveryHtml += `
       <div class="delivery-option">
-        <input type="radio" ${isChecked ? "checked" : ""} class="delivery-option-input js-delivery-option-input" name="delivery-option-${matchingProduct.id}" data-product-id="${cartItem.productid}" data-delivery-id="${deliveryOption.Id}">
+        <input type="radio" ${isChecked ? "checked" : ""} class="delivery-option-input js-delivery-option-input js-delivery-option-${matchingProduct.id}-${deliveryOption.Id}" name="delivery-option-${matchingProduct.id}" data-product-id="${cartItem.productid}" data-delivery-id="${deliveryOption.Id}">
         <div>
           <div class="delivery-option-date">
             ${dateString}
@@ -150,20 +151,12 @@ export function renderOrderSummary() {
 
   document.querySelectorAll(".js-delivery-option-input").forEach(option => {
     option.addEventListener('click', () => {
-
       const productId = option.getAttribute('data-product-id');
       const deliveryId = Number(option.dataset.deliveryId);
       //dataset and get attribute() returns all values in string data type
       updateDeliveryDate(productId, deliveryId);
       // getting  the object where the corrosponding Id exists
-      let deliveryOption;
-      deliveryOptions.forEach(option => {
-        if (deliveryId === option.Id) deliveryOption = option;
-      });
-      const DeliveryDays = deliveryOption ? Number(deliveryOption.deliveryDays) : null;
-      const deliveryDate = getDate(DeliveryDays);
-      const dateHtml = document.querySelector(`.js-delivery-date-${productId}`);
-      dateHtml.innerHTML = `Delivery date: ${deliveryDate}`;
+      renderOrderSummary();
       //reloading Payment Summary
       renderPaymentSummary();
     });
