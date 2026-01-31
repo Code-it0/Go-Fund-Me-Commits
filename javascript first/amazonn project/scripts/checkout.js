@@ -1,6 +1,5 @@
 import { getcart, addToCart, updateCart, removeFromCart, updateDeliveryDate } from "../data/cart.js";
 import { products } from "../data/products.js";
-import { formatCurrency } from "./utils/money.js";
 import { updateCartCounter } from "./utils/cartCounters.js";
 import { deliveryOptions } from "./deliveryOptions.js";
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
@@ -10,7 +9,6 @@ import { renderPaymentSummary } from "./checkout/PaymentSummary.js";
 
 export function renderOrderSummary() {
   let cartSummaryHtml = ``;
-  console.log('rendrkorder');
   let cart = getcart();
   cart.forEach(cartItem => {
     let matchingProduct;
@@ -40,7 +38,7 @@ export function renderOrderSummary() {
         ${matchingProduct.name}
       </div>
       <div class="product-price">
-        $${formatCurrency(matchingProduct.priceCents)}
+        $${matchingProduct.getPrice()}
       </div>
       <div class="product-quantity">
         <span>

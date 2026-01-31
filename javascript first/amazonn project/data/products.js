@@ -1,3 +1,29 @@
+import { formatCurrency } from "../scripts/utils/money.js"; 
+class Product{
+  id;
+  image;
+  name;
+  rating;
+  priceCents;
+  keywords;
+  constructor(ProductData){
+    this.id = ProductData.id;
+    this.image = ProductData.image;
+    this.name = ProductData.name;
+    this.rating = ProductData.rating;
+    this.priceCents = ProductData.priceCents;
+    this.keywords = ProductData.keywords;
+  }
+
+  getStarsUrl(){
+    return `"images/ratings/rating-${(this.rating.stars) * 10}.png"`;
+  }
+
+  getPrice(){
+    return formatCurrency(this.priceCents);
+  }
+}
+
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -657,7 +683,7 @@ export const products = [
       "mens"
     ]
   }
-];
+].map(productData => {return new Product(productData);});
 
 export function getProduct(productId) {
   return products.find(product => product.id === productId);
