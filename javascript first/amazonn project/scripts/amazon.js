@@ -47,7 +47,9 @@ function generateProductHTML(products) {
               <option value="10">10</option>
             </select>
           </div>
-
+          
+          <!-- example of POLYMORPHISM -->
+          ${product.extraInfoHtml()}
           <div class="product-spacer"></div>
 
           <div class="added-to-cart">

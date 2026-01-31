@@ -22,6 +22,20 @@ class Product{
   getPrice(){
     return formatCurrency(this.priceCents);
   }
+
+  extraInfoHtml(){return '';}
+}
+
+class Clothing extends Product{
+  sizeChartLink;
+  constructor(productData){
+    super(productData);
+    this.sizeChartLink = productData.sizeChartLink;
+  }
+  extraInfoHtml(){
+    //super.extraInfoHtml() using super class methods
+    return `<a href = "${this.sizeChartLink}" target="_blank">Size Chart</a>`
+  }
 }
 
 export const products = [
@@ -683,7 +697,10 @@ export const products = [
       "mens"
     ]
   }
-].map(productData => {return new Product(productData);});
+].map(productData => {
+  if(productData.type=='clothing') return new Clothing(productData);
+  else return new Product(productData);
+});
 
 export function getProduct(productId) {
   return products.find(product => product.id === productId);
