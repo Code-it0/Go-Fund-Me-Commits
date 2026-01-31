@@ -1,6 +1,6 @@
 class Cart {
     cartItems ;
-    localStorageKey ;
+    #localStorageKey ;
 
     constructor(localStorageKey) {
         this.localStorageKey = localStorageKey;
@@ -8,7 +8,7 @@ class Cart {
     }
 
     getcart() {
-        return JSON.parse(localStorage.getItem(this.localStorageKey)) || [{
+        return JSON.parse(localStorage.getItem(this.#localStorageKey)) || [{
             productid: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
             quantity: 2,
             deliveryOptionsId: 1
@@ -24,7 +24,7 @@ class Cart {
     }
 
     saveToStorage() {
-        localStorage.setItem(this.localStorageKey, JSON.stringify(this.cartItems));
+        localStorage.setItem(this.#localStorageKey, JSON.stringify(this.cartItems));
     }
 
 
