@@ -1,4 +1,5 @@
-import { formatCurrency } from "../scripts/utils/money.js"; 
+import { formatCurrency } from "../scripts/utils/money.js";
+ 
 class Product{
   id;
   image;
@@ -37,6 +38,24 @@ class Clothing extends Product{
     return `<a href = "${this.sizeChartLink}" target="_blank">Size Chart</a>`
   }
 }
+class Appliance extends Product{
+  instructionsLink;
+  warrentyLink;
+  constructor(productData){
+    super(productData);
+    this.instructionsLink = productData.instructionsLink;
+    this.warrentyLink = productData.warrentyLink;
+  }
+  extraInfoHtml(){
+    //super.extraInfoHtml() using super class methods
+    return `<a href = "${this.instructionsLink}" target="_blank">Instructions</a> <a href = "${this.warrentyLink}" target="_blank">Warrenty</a>`
+  }
+}
+
+// const date = new Date();
+// console.log(date.toLocaleTimeString());
+
+// Learned about some properties of this
 
 export const products = [
   {
@@ -94,6 +113,9 @@ export const products = [
       count: 2197
     },
     priceCents: 1899,
+    type: 'appliance',
+    instructionsLink : "images/appliance-instructions.png",
+    warrentyLink :"images/appliance-warranty.png",
     keywords: [
       "toaster",
       "kitchen",
@@ -699,6 +721,7 @@ export const products = [
   }
 ].map(productData => {
   if(productData.type=='clothing') return new Clothing(productData);
+  else if(productData.type=='appliance') return new Appliance(productData);
   else return new Product(productData);
 });
 
