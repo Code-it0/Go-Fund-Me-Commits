@@ -1,13 +1,13 @@
 import { formatCurrency } from "../scripts/utils/money.js";
- 
-class Product{
+
+class Product {
   id;
   image;
   name;
   rating;
   priceCents;
   keywords;
-  constructor(ProductData){
+  constructor(ProductData) {
     this.id = ProductData.id;
     this.image = ProductData.image;
     this.name = ProductData.name;
@@ -16,37 +16,37 @@ class Product{
     this.keywords = ProductData.keywords;
   }
 
-  getStarsUrl(){
+  getStarsUrl() {
     return `"images/ratings/rating-${(this.rating.stars) * 10}.png"`;
   }
 
-  getPrice(){
+  getPrice() {
     return formatCurrency(this.priceCents);
   }
 
-  extraInfoHtml(){return '';}
+  extraInfoHtml() { return ''; }
 }
 
-class Clothing extends Product{
+class Clothing extends Product {
   sizeChartLink;
-  constructor(productData){
+  constructor(productData) {
     super(productData);
     this.sizeChartLink = productData.sizeChartLink;
   }
-  extraInfoHtml(){
+  extraInfoHtml() {
     //super.extraInfoHtml() using super class methods
     return `<a href = "${this.sizeChartLink}" target="_blank">Size Chart</a>`
   }
 }
-class Appliance extends Product{
+class Appliance extends Product {
   instructionsLink;
   warrentyLink;
-  constructor(productData){
+  constructor(productData) {
     super(productData);
     this.instructionsLink = productData.instructionsLink;
     this.warrentyLink = productData.warrentyLink;
   }
-  extraInfoHtml(){
+  extraInfoHtml() {
     //super.extraInfoHtml() using super class methods
     return `<a href = "${this.instructionsLink}" target="_blank">Instructions</a> <a href = "${this.warrentyLink}" target="_blank">Warrenty</a>`
   }
@@ -57,7 +57,7 @@ class Appliance extends Product{
 
 // Learned about some properties of this
 
-export const products = [
+/*export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     image: "images/products/athletic-cotton-socks-6-pairs.jpg",
@@ -723,7 +723,24 @@ export const products = [
   if(productData.type=='clothing') return new Clothing(productData);
   else if(productData.type=='appliance') return new Appliance(productData);
   else return new Product(productData);
-});
+});*/
+
+export let products = [];
+
+export function loadProducts(fun) {
+  const xhr = new XMLHttpRequest();
+  xhr.addEventListener('load', () => {
+    products = JSON.parse(xhr.response).map(productData => {
+      if (productData.type == 'clothing') return new Clothing(productData);
+      else if (productData.type == 'appliance') return new Appliance(productData);
+      else return new Product(productData);
+    });
+    fun(products);
+    console.log('Loaded products from backend...');
+  });
+  xhr.open('GET', 'https://supersimplebackend.dev/products');//setting a request
+  xhr.send();//sending the setted request
+}
 
 export function getProduct(productId) {
   return products.find(product => product.id === productId);

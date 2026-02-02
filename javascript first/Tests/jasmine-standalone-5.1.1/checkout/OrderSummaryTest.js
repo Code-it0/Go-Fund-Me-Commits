@@ -1,12 +1,21 @@
 import { renderOrderSummary } from "../../../amazonn project/scripts/checkout.js";
 import { renderPaymentSummary } from "../../../amazonn project/scripts/checkout/PaymentSummary.js";
 import { loadFromStorage } from "../../../amazonn project/data/cart.js";
-
+import { loadProducts } from "../../../amazonn project/data/products.js";
 
 describe('test suite: renderOrderSummary', () => {
+
+    beforeAll((done) => {
+        // Load products once before all tests
+        loadProducts(() => {
+            console.log('Products loaded in test');
+            done(); // Call done AFTER products are loaded
+        });
+    });
+
     beforeEach(() => {
+        // Spy on localStorage methods
         spyOn(localStorage, 'setItem');
-        document.querySelector('.js-test-container').innerHTML = `<div class="js-order-summary"></div><div class="js-checkout-header-quantity"></div><div class="js-payment-summary"></div>`;
         spyOn(localStorage, 'getItem').and.callFake(() => {
             return JSON.stringify([
                 {
@@ -21,23 +30,38 @@ describe('test suite: renderOrderSummary', () => {
                 }
             ]);
         });
-        loadFromStorage();
-        renderOrderSummary();
 
+        // Set up DOM
+        document.querySelector('.js-test-container').innerHTML = `
+            <div class="js-order-summary"></div>
+            <div class="js-checkout-header-quantity"></div>
+            <div class="js-payment-summary"></div>
+        `;
+
+        // Load cart from mocked storage
+        loadFromStorage();
+        
+        // Render order summary (products already loaded in beforeAll)
+        renderOrderSummary();
+        
     });
+
     afterEach(() => {
+        // Clean up DOM after each test
         document.querySelector('.js-test-container').innerHTML = '';
     });
+
     it('displays the cart', () => {
         expect(
-            document.querySelectorAll('.js-cart-item-container')
-                .length).toEqual(2);
+            document.querySelectorAll('.js-cart-item-container').length
+        ).toEqual(2);
     });
+
     it('removes a product', () => {
         document.querySelector('.js-delete-link-4df68c27-fd59-4a6a-bbd1-e754ddb6d53c').click();
+        
         expect(
-            document.querySelectorAll('.js-cart-item-container')
-                .length).toEqual(1);
+            document.querySelectorAll('.js-cart-item-container').length
+        ).toEqual(1);
     });
 });
-

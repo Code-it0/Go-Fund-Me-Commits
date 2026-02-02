@@ -3,11 +3,11 @@ console.log("Amazon project script loaded");
 generateProductHTML(products);
 // creating a function that uses the product data to generate HTML
 import { getcart,addToCart } from "../data/cart.js";
-import { products } from "../data/products.js";
+import { products,loadProducts } from "../data/products.js";
 import { formatCurrency }  from "./utils/money.js";
 import { updateCartCounter } from "./utils/cartCounters.js";
 
-
+loadProducts(generateProductHTML);
 function generateProductHTML(products) {
   let productshtml = ``;
   products.forEach(product => {
