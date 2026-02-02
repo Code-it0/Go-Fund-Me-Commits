@@ -83,4 +83,16 @@ export function removeFromCart(productId) {
     }) ();
 add();
 add();*/
+let products ='';
+
+export function loadCart(fun) {
+  const xhr = new XMLHttpRequest();
+  xhr.addEventListener('load', () => {
+    products = xhr.response;
+    fun(products);
+    console.log('Loaded cart from cart...');
+  });
+  xhr.open('GET', 'https://supersimplebackend.dev/cart');//setting a request
+  xhr.send();//sending the setted request
+}
 
