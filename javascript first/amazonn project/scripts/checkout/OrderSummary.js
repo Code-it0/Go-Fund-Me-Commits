@@ -6,7 +6,23 @@ import '../../data/cart.js';
 import { loadCart } from "../../data/cart.js";
 // import '../../data/cart-class.js';
 
-Promise.all([
+async function loadPage() {
+    console.log('returns a promise');
+    await loadProductsFetch(); // await can only be used inside async functions
+    await new Promise((resolve) => {
+        loadCart(() => {
+            resolve();
+        });
+
+    }).then(() => {
+        renderOrderSummary();
+        renderPaymentSummary();
+    });
+}
+loadPage();
+
+
+/*Promise.all([
     loadProductsFetch(),
     new Promise((resolve) => {
         loadCart(() => {
@@ -18,23 +34,24 @@ Promise.all([
     renderOrderSummary();
     renderPaymentSummary();
     console.log('promise value :', value);
-});
-    /*
+});*/
+
+/*
 new Promise((resolve) =>//better way to ensure products are loaded before proceeding
 {
-    loadProducts(() => {
+loadProducts(() => {
+    resolve();
+});
+
+}).then(() => {
+return new Promise((resolve) => {
+    loadCart(() => {
         resolve();
     });
+});
 
 }).then(() => {
-    return new Promise((resolve) => {
-        loadCart(() => {
-            resolve();
-        });
-    });
-
-}).then(() => {
-    renderOrderSummary();
-    renderPaymentSummary();
+renderOrderSummary();
+renderPaymentSummary();
 });
 */
