@@ -742,6 +742,28 @@ export function loadProducts(fun) {
   xhr.send();//sending the setted request
 }
 
+export function loadProductsFetch() {
+  const promise = fetch(
+    'https://supersimplebackend.dev/products'
+  ).then(response => {
+    return (response.json()).then(productsData => {
+    products = productsData.map(productData => {
+      if (productData.type == 'clothing') return new Clothing(productData);
+      else if (productData.type == 'appliance') return new Appliance(productData);
+      else return new Product(productData);
+    });
+    console.log('Loaded products from backend...');
+    });
+  });
+return promise;//return promise to run functions using .then instead of using a callback
+}
+/*
+loadProductsFetch().then(()=>{
+  //running functions here 
+  console.log('next step');
+});
+*/
+
 export function getProduct(productId) {
   return products.find(product => product.id === productId);
 }

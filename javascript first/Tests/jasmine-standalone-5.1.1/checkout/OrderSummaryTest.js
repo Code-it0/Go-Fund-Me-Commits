@@ -1,14 +1,13 @@
 import { renderOrderSummary } from "../../../amazonn project/scripts/checkout.js";
 import { renderPaymentSummary } from "../../../amazonn project/scripts/checkout/PaymentSummary.js";
 import { loadFromStorage } from "../../../amazonn project/data/cart.js";
-import { loadProducts } from "../../../amazonn project/data/products.js";
+import { loadProductsFetch } from "../../../amazonn project/data/products.js";
 
 describe('test suite: renderOrderSummary', () => {
 
     beforeAll((done) => {
         // Load products once before all tests
-        loadProducts(() => {
-            console.log('Products loaded in test');
+        loadProductsFetch().then(() => {
             done(); // Call done AFTER products are loaded
         });
     });
