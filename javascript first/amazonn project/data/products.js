@@ -738,8 +738,12 @@ export function loadProducts(fun) {
     fun(products);
     console.log('Loaded products from backend...');
   });
-  xhr.open('GET', 'https://supersimplebackend.dev/products');//setting a request
+  xhr.open('GET', 'https://error/supersimplebackend.dev/products');//setting a request
   xhr.send();//sending the setted request
+
+  xhr.addEventListener('error',()=>{
+    console.log('Unexpected error. Try again later!!');
+  });
 }
 
 export function loadProductsFetch() {
@@ -754,9 +758,12 @@ export function loadProductsFetch() {
     });
     console.log('Loaded products from backend...');
     });
-  });
+  })/*.catch(error=>{
+    console.log('Unexpected error. Try again later!!');
+  })*/;
 return promise;//return promise to run functions using .then instead of using a callback
 }
+
 /*
 loadProductsFetch().then(()=>{
   //running functions here 

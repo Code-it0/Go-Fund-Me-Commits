@@ -7,17 +7,21 @@ import { loadCart } from "../../data/cart.js";
 // import '../../data/cart-class.js';
 
 async function loadPage() {
-    console.log('returns a promise');
-    await loadProductsFetch(); // await can only be used inside async functions
-    await new Promise((resolve) => {
-        loadCart(() => {
-            resolve();
+    try {
+        await loadProductsFetch(); // await can only be used inside async functions
+        await new Promise((resolve,reject) => {
+            loadCart(() => {
+                //reject('asynchronous error');
+                resolve();
+            });
         });
 
-    }).then(() => {
-        renderOrderSummary();
-        renderPaymentSummary();
-    });
+    } catch (error) {
+        throw 'Unexpected error. Try again later!!';
+    }
+    console.log('returns a promise');
+    renderOrderSummary();
+    renderPaymentSummary();
 }
 loadPage();
 
