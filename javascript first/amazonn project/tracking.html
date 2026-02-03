@@ -88,5 +88,10 @@
         </div>
       </div>
     </div>
+    <script>
+      const url = new URL(window.location.href);
+      const orderId = url.searchParams.get('orderId');
+      console.log('Order ID:', orderId);
+    </script>
   </body>
 </html>
