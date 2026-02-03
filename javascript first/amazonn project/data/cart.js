@@ -12,7 +12,7 @@ export function getcart() {
 }
 
 export let cart = getcart();
-export function loadFromStorage(){
+export function loadFromStorage() {
   cart = getcart();
 }
 console.log('loaded cart:', cart);
@@ -83,7 +83,7 @@ export function removeFromCart(productId) {
     }) ();
 add();
 add();*/
-let products ='';
+let products = '';
 
 export function loadCart(fun) {
   const xhr = new XMLHttpRequest();
@@ -94,5 +94,17 @@ export function loadCart(fun) {
   });
   xhr.open('GET', 'https://supersimplebackend.dev/cart');//setting a request
   xhr.send();//sending the setted request
+}
+
+export function generatePostCart(cart) {
+  let postcart = [];
+  cart.forEach(cartItem => {
+    postcart.push({
+      productId: cartItem.productid,
+      quantity: cartItem.quantity,
+      deliveryOptionId: String(cartItem.deliveryOptionsId)
+    });
+  });
+  return postcart;
 }
 
