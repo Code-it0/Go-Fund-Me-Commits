@@ -738,7 +738,7 @@ export function loadProducts(fun) {
     fun(products);
     console.log('Loaded products from backend...');
   });
-  xhr.open('GET', 'https://error/supersimplebackend.dev/products');//setting a request
+  xhr.open('GET', 'https://supersimplebackend.dev/products');//setting a request
   xhr.send();//sending the setted request
 
   xhr.addEventListener('error',()=>{
