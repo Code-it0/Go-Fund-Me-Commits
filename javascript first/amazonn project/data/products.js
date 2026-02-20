@@ -727,10 +727,14 @@ class Appliance extends Product {
 
 export let products = [];
 
-export function loadProducts(fun) {
+
+//Alternative way to get products data from backend using a callback function  like loadProducts(generateProductHTML) in amazon.js file instead of promises and fetch function
+
+/*function loadProducts(fun) {
   const xhr = new XMLHttpRequest();
+  xhr.responseType = 'json'; 
   xhr.addEventListener('load', () => {
-    products = JSON.parse(xhr.response).map(productData => {
+    products = (xhr.response).map(productData => {
       if (productData.type == 'clothing') return new Clothing(productData);
       else if (productData.type == 'appliance') return new Appliance(productData);
       else return new Product(productData);
@@ -744,7 +748,7 @@ export function loadProducts(fun) {
   xhr.addEventListener('error',()=>{
     console.log('Unexpected error. Try again later!!');
   });
-}
+}*/
 
 export function loadProductsFetch() {
   const promise = fetch(
@@ -758,9 +762,9 @@ export function loadProductsFetch() {
     });
     console.log('Loaded products from backend...');
     });
-  })/*.catch(error=>{
+  }).catch(error=>{
     console.log('Unexpected error. Try again later!!');
-  })*/;
+  });
 return promise;//return promise to run functions using .then instead of using a callback
 }
 
