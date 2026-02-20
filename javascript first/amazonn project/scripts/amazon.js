@@ -1,12 +1,12 @@
-console.log("Amazon project script loaded");
-// This can also be used: import { products } from "./products.js";
-generateProductHTML(products);
-// creating a function that uses the product data to generate HTML
-import { getcart,addToCart } from "../data/cart.js";
-import { products,loadProducts } from "../data/products.js";
-import { formatCurrency }  from "./utils/money.js";
+import { getcart, addToCart } from "../data/cart.js";
+import { products, loadProducts } from "../data/products.js";
+import { formatCurrency } from "./utils/money.js";
 import { updateCartCounter } from "./utils/cartCounters.js";
 
+console.log("Amazon project script loaded");
+// creating a function that uses the product data to generate HTML
+
+// Load products from backend, then render
 loadProducts(generateProductHTML);
 function generateProductHTML(products) {
   let productshtml = ``;
@@ -64,21 +64,20 @@ function generateProductHTML(products) {
         </div>`;
   });
 document.querySelector(".products-grid").innerHTML = productshtml;
-  //adding event listeners to add to cart buttonss
-  // storing cart data on clickin to cart variable
+  
+  //adding event listeners to add to cart buttons
+  document.querySelectorAll('.js-add-to-cart').forEach(button => {
+    button.addEventListener('click', () => {
+      const productid = button.dataset.productId;
+      //adding products to cart according to the quantity selected
+      const selectedQuantity = document.querySelector(`.js-quantity-selector-${productid}`).value;
+      console.log('added to cart');
+
+      addToCart(productid, selectedQuantity);
+      updateCartCounter('.js-cart-quantity');
+    });
+  });
 }
 
 updateCartCounter('.js-cart-quantity');
-
-document.querySelectorAll('.js-add-to-cart').forEach(button => {
-  button.addEventListener('click', () => {
-    const productid = button.dataset.productId;
-    //adding prdocucts to cart according to the quantity selected
-    const selectedQuantity = document.querySelector(`.js-quantity-selector-${productid}`).value;
-
-    addToCart(productid, selectedQuantity);
-    updateCartCounter('.js-cart-quantity');
-
-  });
-});
 

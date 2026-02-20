@@ -70,9 +70,10 @@ export function renderPaymentSummary() {
     const order = await response.json();
     console.log('Order placed successfully:', order);
     addOrder(order);
+    // navigate only after successful placement and storing
+    window.location.href = 'orders.html';
   } catch (error) {
     console.error('Error placing order:', error);
   }
-  window.location.href = 'orders.html';
    });
 }

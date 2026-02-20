@@ -1,4 +1,4 @@
-import { renderOrderSummary } from "../../../amazonn project/scripts/checkout.js";
+import { renderOrderSummary } from "../../../amazonn project/scripts/checkout/OrderSummary.js";
 import { renderPaymentSummary } from "../../../amazonn project/scripts/checkout/PaymentSummary.js";
 import { loadFromStorage } from "../../../amazonn project/data/cart.js";
 import { loadProductsFetch } from "../../../amazonn project/data/products.js";

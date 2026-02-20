@@ -87,6 +87,7 @@ let products = '';
 
 export function loadCart(fun) {
   const xhr = new XMLHttpRequest();
+  xhr.responseType = 'json'; //automatically parses the JSON string into a JavaScript object/array
   xhr.addEventListener('load', () => {
     products = xhr.response;
     fun(products);
