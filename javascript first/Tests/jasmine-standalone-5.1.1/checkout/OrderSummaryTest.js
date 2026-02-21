@@ -5,11 +5,9 @@ import { loadProductsFetch } from "../../../amazonn project/data/products.js";
 
 describe('test suite: renderOrderSummary', () => {
 
-    beforeAll((done) => {
+    beforeAll(async () => {
         // Load products once before all tests
-        loadProductsFetch().then(() => {
-            done(); // Call done AFTER products are loaded
-        });
+        await loadProductsFetch();
     });
 
     beforeEach(() => {
