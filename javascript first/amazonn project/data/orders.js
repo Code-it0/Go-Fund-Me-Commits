@@ -60,7 +60,7 @@ async function generateOrderHtml(orders) {
             <div class="order-header-left-section">
             <div class="order-date">
                     <div class="order-header-label">Order Placed:</div>
-                    <div>August 12</div>
+                    <div>${formatDate(orderTime)}</div>
                 </div>
                 <div class="order-total">
                     <div class="order-header-label">Total:</div>
@@ -71,13 +71,14 @@ async function generateOrderHtml(orders) {
             <div class="order-header-label">Order ID:</div>
             <div>${id}</div>
             </div>
+            </div>
             </div>`;
         orderHtml += orderHeaderHtml
 
         //Generating Product Details
         orderHtml += `<div class="order-details-grid js-order-details-grid">`;
 
-        products.map(async product => {
+        products.map(product => {
             const { productId, quantity, estimatedDeliveryTime } = product; // Assuming one product per order for simplicity
 
             const productDetails = allProducts.find(p => p.id === productId); //searchiing for all the details of the product i.e searching for its object from all products
@@ -134,5 +135,7 @@ async function generateOrderHtml(orders) {
         });
     });
 }
-generateOrderHtml(orders);
+document.addEventListener('DOMContentLoaded', () => {
+    generateOrderHtml(orders);
+});
 
