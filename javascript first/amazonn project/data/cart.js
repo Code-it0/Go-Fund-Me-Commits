@@ -83,19 +83,20 @@ export function removeFromCart(productId) {
     }) ();
 add();
 add();*/
+
+
+
 let products = '';
 
-export function loadCart(fun) {
-  const xhr = new XMLHttpRequest();
-  xhr.responseType = 'json'; //automatically parses the JSON string into a JavaScript object/array
-  xhr.addEventListener('load', () => {
-    products = xhr.response;
-    fun(products);
+export async function loadCart() {
+  const promise = fetch('https://supersimplebackend.dev/cart').then(response=>{
+    products = response.text();
+    console.log(products);
     console.log('Loaded cart from cart...');
   });
-  xhr.open('GET', 'https://supersimplebackend.dev/cart');//setting a request
-  xhr.send();//sending the setted request
+  return promise;
 }
+
 
 export function generatePostCart(cart) {
   let postcart = [];

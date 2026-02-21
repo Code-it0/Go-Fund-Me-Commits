@@ -5,14 +5,7 @@ import { loadCart } from "../data/cart.js";
 
 async function loadPage() {
     try {
-        await loadProductsFetch(); // await can only be used inside async functions
-        await new Promise((resolve,reject) => {
-            loadCart(() => {
-                //reject('asynchronous error');
-                resolve();
-            });
-        });
-
+        await Promise.all([loadProductsFetch(), loadCart()]);  // await can only be used inside async functions
     } catch (error) {
         throw 'Unexpected error. Try again later!!';
     }
