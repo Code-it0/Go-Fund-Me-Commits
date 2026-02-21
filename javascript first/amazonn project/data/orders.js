@@ -44,9 +44,7 @@ function formatDate(isoDate) {
 
 async function generateOrderHtml(orders) {
     let allProducts = [];
-    await loadProductsFetch().then(Response => {
-        allProducts = Response;
-    });
+     allProducts= await loadProductsFetch();
     console.log('all products :', allProducts);
 
     orders.map(order => {

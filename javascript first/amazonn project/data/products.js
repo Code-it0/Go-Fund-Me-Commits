@@ -750,23 +750,25 @@ export let products = [];
   });
 }*/
 
-export function loadProductsFetch() {
-  const promise = fetch(
-    'https://supersimplebackend.dev/products'
-  ).then(response => {
-    return (response.json()).then(productsData => {
+export async function loadProductsFetch() {
+  try {
+    const response = await fetch(
+      'https://supersimplebackend.dev/products'
+    );
+    let productsData = await response.json();
     products = productsData.map(productData => {
       if (productData.type == 'clothing') return new Clothing(productData);
       else if (productData.type == 'appliance') return new Appliance(productData);
       else return new Product(productData);
     });
     console.log('Loaded products from backend...');
+    console.log('products :', products);
     return products;
-    });
-  }).catch(error=>{
-    console.log('Unexpected error. Try again later!!');
-  });
-return promise;//return promise to run functions using .then instead of using a callback
+  } catch (error) {
+    console.error('Unexpected error. Try again later!! ',error);
+    return;
+  }
+  //return promise to run functions using .then instead of using a callback
 }
 
 /*

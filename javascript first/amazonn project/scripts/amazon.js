@@ -6,10 +6,10 @@ import { updateCartCounter } from "./utils/cartCounters.js";
 console.log("Amazon project script loaded");
 // creating a function that uses the product data to generate HTML
 
-// Load products from backend, then render
-loadProductsFetch().then(() => {
-  generateProductHTML(products);  //acesses the products array that is updated the promise , is imported in this amazon.js file
-});
+// Load products from backend, then render products on the page
+  loadProductsFetch().then((products) => {
+    generateProductHTML(products);
+  }); //waitng for the function to completely complete before generating the HTML
 function generateProductHTML(products) {
   let productshtml = ``;
   products.forEach(product => {
