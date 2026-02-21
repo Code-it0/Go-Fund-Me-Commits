@@ -1,10 +1,109 @@
-export const orders = JSON.parse(localStorage.getItem('orders'))||[];
+import { loadProductsFetch } from "./products.js";
+
+export const orders = JSON.parse(localStorage.getItem('orders')) || [
+    {
+        "id": "0e3713e6-209f-4bef-a3e2-ca267ad830ea",
+        "orderTime": "2024-02-27T20:57:02.235Z",
+        "totalCostCents": 5800,
+        "products": [
+            {
+                "productId": "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+                "quantity": 2,
+                "estimatedDeliveryTime": "2024-03-01T20:57:02.235Z"
+            },
+            {
+                "productId": "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+                "quantity": 1,
+                "estimatedDeliveryTime": "2024-03-01T20:57:02.235Z"
+            }
+        ]
+    }
+];
 
 export function addOrder(order) {
     orders.unshift(order);
     saveToStorage();
+    generateOrderHtml(orders);
 }
 
-function saveToStorage(){
-    localStorage.setItem('orders',JSON.stringify(orders));
+function saveToStorage() {
+    localStorage.setItem('orders', JSON.stringify(orders));
 }
+
+console.log('loaded orders:', orders);
+
+
+
+async function generateOrderHtml(orders) {
+    let allProducts = [];
+    await loadProductsFetch().then(Response => {
+        allProducts = Response;
+    });
+    console.log('all products :', allProducts);
+
+    orders.map(order => {
+        const { id, orderTime, totalCostCents, products } = order;
+        let orderHtml = '';
+
+        // Generating Header 
+        const orderHeaderHtml = `
+        <div class="order-container js-order-container">
+            <div class="order-header js-order-header">
+            <div class="order-header-left-section">
+            <div class="order-date">
+                    <div class="order-header-label">Order Placed:</div>
+                    <div>August 12</div>
+                </div>
+                <div class="order-total">
+                    <div class="order-header-label">Total:</div>
+                    <div>$${(totalCostCents / 100).toFixed(2)}</div>
+                </div>
+            </div>
+            <div class="order-header-right-section">
+            <div class="order-header-label">Order ID:</div>
+            <div>${id}</div>
+            </div>
+            </div>`;
+        orderHtml += orderHeaderHtml
+
+        //Generating Product Details
+        orderHtml += `<div class="order-details-grid js-order-details-grid">`;
+
+        products.map(async product => {
+            const { productId, quantity, estimatedDeliveryTime } = product; // Assuming one product per order for simplicity
+
+            const productDetails = allProducts.find(p => p.id === productId); //searchiing for all the details of the product i.e searching for its object from all products
+            const orderDetailsHtml = `
+            <div class="product-image-container">
+                <img src="${productDetails.image}">
+            </div>
+            <div class="product-details">
+                <div class="product-name">
+                    ${productDetails.name}
+                </div>
+                <div class="product-delivery-date">
+                Arriving on: ${estimatedDeliveryTime}
+                </div>
+                <div class="product-quantity">
+                Quantity: ${quantity}
+                </div>
+                <button class="buy-again-button button-primary">
+                <img class="buy-again-icon" src="images/icons/buy-again.png">
+                <span class="buy-again-message">Buy it again</span>
+                </button>
+                </div>
+                <div class="product-actions">
+                <a href="tracking.html?orderId=${id}&productId=${productId}">
+                <button class="track-package-button button-secondary">
+                Track package
+                </button>
+                </a>
+                </div>`;
+            orderHtml += orderDetailsHtml;
+        });
+        orderHtml += `</div>`;
+        document.querySelector('.js-orders-grid').innerHTML += orderHtml;
+    });
+}
+generateOrderHtml(orders);
+// addOrder(orders[0]);
