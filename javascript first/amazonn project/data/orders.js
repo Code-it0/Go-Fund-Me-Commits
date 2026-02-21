@@ -1,4 +1,8 @@
 import { loadProductsFetch } from "./products.js";
+import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
+import { formatCurrency } from "../scripts/utils/money.js";
+import { addToCart } from "./cart.js";
+import {updateCartCounter} from "../scripts/utils/cartCounters.js";
 
 export const orders = JSON.parse(localStorage.getItem('orders')) || [
     {
@@ -14,11 +18,13 @@ export const orders = JSON.parse(localStorage.getItem('orders')) || [
             {
                 "productId": "15b6fc6f-327a-4ec4-896f-486349e85a3d",
                 "quantity": 1,
-                "estimatedDeliveryTime": "2024-03-01T20:57:02.235Z"
+                "estimatedDeliveryTime": "2024-03-05T20:57:02.235Z"
             }
         ]
     }
 ];
+
+//backend sends the data in the above format by taking the cart using a POST request it generates all by itself...
 
 export function addOrder(order) {
     orders.unshift(order);
@@ -32,7 +38,9 @@ function saveToStorage() {
 
 console.log('loaded orders:', orders);
 
-
+function formatDate(isoDate) {
+    return dayjs(isoDate).format('MMMM D');
+}
 
 async function generateOrderHtml(orders) {
     let allProducts = [];
@@ -56,7 +64,7 @@ async function generateOrderHtml(orders) {
                 </div>
                 <div class="order-total">
                     <div class="order-header-label">Total:</div>
-                    <div>$${(totalCostCents / 100).toFixed(2)}</div>
+                    <div>$${formatCurrency(totalCostCents)}</div>
                 </div>
             </div>
             <div class="order-header-right-section">
@@ -82,12 +90,12 @@ async function generateOrderHtml(orders) {
                     ${productDetails.name}
                 </div>
                 <div class="product-delivery-date">
-                Arriving on: ${estimatedDeliveryTime}
+                Arriving on: ${formatDate(estimatedDeliveryTime)}
                 </div>
                 <div class="product-quantity">
                 Quantity: ${quantity}
                 </div>
-                <button class="buy-again-button button-primary">
+                <button class="buy-again-button button-primary js-buy-again-button" data-productId="${productId}">
                 <img class="buy-again-icon" src="images/icons/buy-again.png">
                 <span class="buy-again-message">Buy it again</span>
                 </button>
@@ -104,6 +112,27 @@ async function generateOrderHtml(orders) {
         orderHtml += `</div>`;
         document.querySelector('.js-orders-grid').innerHTML += orderHtml;
     });
+    
+    updateCartCounter('.js-cart-quantity');//Updating the cart counter at the top left tho match the items in cart
+    
+    
+    //Eventlistenr for buy again button
+    document.querySelectorAll('.js-buy-again-button').forEach(button => {
+        button.addEventListener('click', (event) => {
+            console.log('clicked buy again');
+            const productId = button.getAttribute('data-productId'); 
+            let quantity = 0;
+            orders.forEach(order => {
+                const product = order.products.find(p => p.productId === productId);
+                if (product) {
+                    quantity = product.quantity;
+                }
+                });
+            console.log('quantity:', quantity);
+            addToCart(productId,quantity);
+            updateCartCounter('.js-cart-quantity');
+        });
+    });
 }
 generateOrderHtml(orders);
-// addOrder(orders[0]);
+
