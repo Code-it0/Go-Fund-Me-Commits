@@ -1,5 +1,5 @@
 import { loadProductsFetch } from "../data/products.js";
-import { orders } from "../data/orders.js";
+import { orders } from "../data/orders data.js";
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 
 const url = new URL(window.location.href);
