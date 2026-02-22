@@ -45,7 +45,6 @@ function formatDate(isoDate) {
 async function generateOrderHtml(orders) {
     let allProducts = [];
      allProducts= await loadProductsFetch();
-    console.log('all products :', allProducts);
 
     orders.map(order => {
         const { id, orderTime, totalCostCents, products } = order;
@@ -127,7 +126,6 @@ async function generateOrderHtml(orders) {
                     quantity = product.quantity;
                 }
                 });
-            console.log('quantity:', quantity);
             addToCart(productId,quantity);
             updateCartCounter('.js-cart-quantity');
         });

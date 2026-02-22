@@ -762,7 +762,6 @@ export async function loadProductsFetch() {
       else return new Product(productData);
     });
     console.log('Loaded products from backend...');
-    console.log('products :', products);
     return products;
   } catch (error) {
     console.error('Unexpected error. Try again later!! ',error);
