@@ -5,20 +5,18 @@ import { formatCurrency } from "./utils/money.js";
 import { addToCart } from "../data/cart.js";
 import {updateCartCounter} from "./utils/cartCounters.js";
 
-console.log('loaded orders:', orders);
 
 function formatDate(isoDate) {
     return dayjs(isoDate).format('MMMM D');
 }
 
-async function generateOrderHtml(orders) {
+export async function generateOrderHtml(orders) {
     let allProducts = [];
      allProducts= await loadProductsFetch();
 
     orders.map(order => {
         const { id, orderTime, totalCostCents, products } = order;
         let orderHtml = '';
-
         // Generating Header 
         const orderHeaderHtml = `
         <div class="order-container js-order-container">
@@ -43,7 +41,6 @@ async function generateOrderHtml(orders) {
 
         //Generating Product Details
         orderHtml += `<div class="order-details-grid js-order-details-grid">`;
-
         products.map(product => {
             const { productId, quantity, estimatedDeliveryTime } = product; // Assuming one product per order for simplicity
 

@@ -48,8 +48,12 @@ async function generateTrackingHtml() {
     const elapsedMinutes = currentTime.diff(orderTimeObj, 'minute');
 
     const progress = totalMinutes > 0
-        ? Math.min(100, Math.max(0, (elapsedMinutes / totalMinutes) * 100))
+        ? Math.min(100, Math.max(5, (elapsedMinutes / totalMinutes) * 100))
         : 0;
+        let status = ['','',''];
+        if (progress<33) status[0] = "current-status";
+        else if (progress<66) status[1] = "current-status";
+        else status[2] = "current-status";
 
     // Formatting dates for display
     const deliveryDateString = deliveryTimeObj.format('dddd, MMMM D');
@@ -77,13 +81,13 @@ async function generateTrackingHtml() {
         <img class="product-image" src="${image}">
 
         <div class="progress-labels-container">
-          <div class="progress-label">
+          <div class="progress-label ${status[0]}">
             Preparing
           </div>
-          <div class="progress-label current-status">
+          <div class="progress-label ${status[1]}">
             Shipped
           </div>
-          <div class="progress-label">
+          <div class="progress-label ${status[2]}">
             Delivered
           </div>
         </div>
