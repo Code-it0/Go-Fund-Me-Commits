@@ -8,8 +8,8 @@ console.log("Amazon project script loaded");
 
 // Load products from backend, then render products on the page
 loadProductsFetch().then((products) => {
-  let searchedProducts = Searching(products);
-  generateProductHTML(searchedProducts || products);
+  let Products = Searching(products)||products; //if normal loading searching return NULL if searched and no       products it returns [] which is truthy hence no products on page...
+  generateProductHTML(Products);
 }); //waitng for the function to completely complete before generating the HTML
 function generateProductHTML(products) {
   let productshtml = ``;
