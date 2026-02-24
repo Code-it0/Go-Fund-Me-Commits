@@ -51,8 +51,8 @@ async function generateTrackingHtml() {
         ? Math.min(100, Math.max(5, (elapsedMinutes / totalMinutes) * 100))
         : 0;
         let status = ['','',''];
-        if (progress<33) status[0] = "current-status";
-        else if (progress<66) status[1] = "current-status";
+        if (progress<49) status[0] = "current-status";
+        else if (progress<99) status[1] = "current-status";
         else status[2] = "current-status";
 
     // Formatting dates for display
