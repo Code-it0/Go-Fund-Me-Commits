@@ -3,7 +3,7 @@ import { loadProductsFetch } from "../data/products.js";
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 import { formatCurrency } from "./utils/money.js";
 import { addToCart } from "../data/cart.js";
-import {updateCartCounter} from "./utils/cartCounters.js";
+import { updateCartCounter } from "./utils/cartCounters.js";
 
 
 function formatDate(isoDate) {
@@ -12,7 +12,7 @@ function formatDate(isoDate) {
 
 export async function generateOrderHtml(orders) {
     let allProducts = [];
-     allProducts= await loadProductsFetch();
+    allProducts = await loadProductsFetch();
 
     orders.map(order => {
         const { id, orderTime, totalCostCents, products } = order;
@@ -65,7 +65,7 @@ export async function generateOrderHtml(orders) {
                 </button>
                 </div>
                 <div class="product-actions">
-                <a href="tracking.html?orderId=${id}&productId=${productId}">
+                <a href="tracking.html?orderId=${encodeURIComponent(id)}&productId=${encodeURIComponent(productId)}">
                 <button class="track-package-button button-secondary">
                 Track package
                 </button>
@@ -76,25 +76,43 @@ export async function generateOrderHtml(orders) {
         orderHtml += `</div>`;
         document.querySelector('.js-orders-grid').innerHTML += orderHtml;
     });
-    
+
     updateCartCounter('.js-cart-quantity');//Updating the cart counter at the top left tho match the items in cart
-    
-    
+
+
     //Eventlistenr for buy again button
     document.querySelectorAll('.js-buy-again-button').forEach(button => {
         button.addEventListener('click', (event) => {
             console.log('clicked buy again');
-            const productId = button.getAttribute('data-productId'); 
+            const productId = button.getAttribute('data-productId');
             let quantity = 0;
             orders.forEach(order => {
                 const product = order.products.find(p => p.productId === productId);
                 if (product) {
                     quantity = product.quantity;
                 }
-                });
-            addToCart(productId,quantity);
+            });
+            addToCart(productId, quantity);
             updateCartCounter('.js-cart-quantity');
         });
+    });
+
+    const searchBar = document.querySelector('.js-search-bar');
+
+    searchBar.addEventListener('keydown', (event) => {
+        // Check if the key pressed was 'Enter'
+        if (event.key === 'Enter') {
+            const searchTerm = searchBar.value.trim(); // .trim() removes spaces from start/end
+
+            // Only run if the search term is NOT empty
+            if (searchTerm !== '') {
+                // 1. Simple redirect (per your request)
+                // window.location.href = `amazon.html?search='${searchTerm}`; could cause error if user eneterd special characters like & / = 
+
+                // 2. OR: If you want to actually pass the search text to the new page:
+                window.location.href = `amazon.html?search=${encodeURIComponent(searchTerm)}`;
+            }
+        }
     });
 }
 document.addEventListener('DOMContentLoaded', () => {
