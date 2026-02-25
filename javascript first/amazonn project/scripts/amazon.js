@@ -10,6 +10,7 @@ console.log("Amazon project script loaded");
 loadProductsFetch().then((products) => {
   let Products = Searching(products)||products; //if normal loading searching return NULL if searched and no       products it returns [] which is truthy hence no products on page...
   generateProductHTML(Products);
+  if(Products.length ===0)generateHomeButton();
 }); //waitng for the function to completely complete before generating the HTML
 function generateProductHTML(products) {
   let productshtml = ``;
@@ -123,4 +124,19 @@ function Searching(products) {
       }
     );
   }
+}
+
+function generateHomeButton(){
+  console.log("executed!!");
+  const url = new URL(window.location.href);
+  const searchTerm = url.searchParams.get('search');
+
+  const html = `<div class="empty-results-container">
+        <p>No products matched your search for "<strong>${searchTerm}</strong>".</p>
+        
+        <a href="amazon.html">
+          <button class="button-primary view-all-button">View all products</button>
+        </a>
+      </div>`;
+  document.querySelector(".products-grid").innerHTML = html; 
 }

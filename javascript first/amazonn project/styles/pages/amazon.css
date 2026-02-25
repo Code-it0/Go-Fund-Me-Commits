@@ -1,6 +1,21 @@
 .main {
   margin-top: 60px;
 }
+.empty-results-container {
+  grid-column: 1 / -1; /* Make it span the whole width of the grid */
+  text-align: center;
+  padding: 50px;
+  font-size: 18px;
+}
+
+.view-all-button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #ffd814; /* Amazon yellow */
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
 
 .products-grid {
   display: grid;
